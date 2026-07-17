@@ -1,0 +1,305 @@
+```html
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONYX Operational Excellence | Externalisation B2B Madagascar</title>
+    <meta name="description" content="ONYX sécurise vos opérations à Madagascar. Externalisation administrative, conformité juridique, ingénierie QHSE, obtention ISO et gestion complète des EPI.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        onyx: {
+                            dark: '#0F1A2C',
+                            light: '#1e2d42',
+                            gold: '#D4AF37',
+                            goldHover: '#C5A028',
+                            platinum: '#E5E8EB',
+                            accent: '#F8FAF0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #C5A028 100%);
+        }
+        .dark-gradient {
+            background: linear-gradient(135deg, #0F1A2C 0%, #1e2d42 100%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F1A2C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans overflow-x-hidden">
+
+    <!-- TOP BAR -->
+    <div class="bg-onyx-dark text-onyx-platinum py-2 px-6 text-xs flex justify-between items-center border-b border-slate-800 z-50 relative">
+        <div class="flex items-center space-x-4">
+            <span><i class="fa-solid fa-phone text-onyx-gold mr-1"></i> +261 20 22 XXX XX</span>
+            <span class="hidden md:inline"><i class="fa-solid fa-envelope text-onyx-gold mr-1"></i> contact@onyx-excellence.com</span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="text-onyx-gold font-semibold"><i class="fa-solid fa-shield-halved mr-1"></i> Document Confidentiel - Standard Premium</span>
+            <span class="hidden lg:inline">Zone Cyber Ankorondrano, Antananarivo</span>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo Brand -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 gold-gradient rounded-lg flex items-center justify-center shadow-lg transform group-hover:scale-105 transition-all">
+                    <span class="text-white font-montserrat font-extrabold text-2xl">O</span>
+                </div>
+                <div>
+                    <span class="block font-montserrat font-extrabold text-xl tracking-wider text-onyx-dark leading-none">ONYX</span>
+                    <span class="block text-[10px] tracking-widest text-onyx-gold uppercase font-semibold">Operational Excellence</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center space-x-8 font-medium text-sm text-slate-700">
+                <a href="#about" class="hover:text-onyx-gold transition-colors">Notre Vision</a>
+                <a href="#services" class="hover:text-onyx-gold transition-colors">Nos Services</a>
+                <a href="#sectors" class="hover:text-onyx-gold transition-colors">Secteurs</a>
+                <a href="#calculator" class="hover:text-onyx-gold transition-colors">Estimateur</a>
+                <a href="#references" class="hover:text-onyx-gold transition-colors">Références</a>
+                <a href="#faq" class="hover:text-onyx-gold transition-colors">FAQ</a>
+                <a href="#contact" class="hover:text-onyx-gold transition-colors">Contact</a>
+            </nav>
+
+            <!-- Call to Action -->
+            <div class="hidden lg:block">
+                <a href="#calculator" class="gold-gradient text-white font-semibold px-5 py-2.5 rounded text-sm hover:shadow-lg transition-all transform hover:-translate-y-0.5 inline-block">
+                    <i class="fa-solid fa-calculator mr-2"></i>Calculer mon Devis
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="lg:hidden text-onyx-dark hover:text-onyx-gold focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobileDrawer" class="hidden lg:hidden bg-onyx-dark text-white border-t border-slate-800 transition-all duration-300">
+            <div class="px-6 py-6 space-y-4 flex flex-col">
+                <a href="#about" class="hover:text-onyx-gold transition-colors py-2 border-b border-slate-800" onclick="toggleMobileMenu()">Notre Vision</a>
+                <a href="#services" class="hover:text-onyx-gold transition-colors py-2 border-b border-slate-800" onclick="toggleMobileMenu()">Nos Services</a>
+                <a href="#sectors" class="hover:text-onyx-gold transition-colors py-2 border-b border-slate-800" onclick="toggleMobileMenu()">Secteurs</a>
+                <a href="#calculator" class="hover:text-onyx-gold transition-colors py-2 border-b border-slate-800" onclick="toggleMobileMenu()">Estimateur</a>
+                <a href="#references" class="hover:text-onyx-gold transition-colors py-2 border-b border-slate-800" onclick="toggleMobileMenu()">Références</a>
+                <a href="#faq" class="hover:text-onyx-gold transition-colors py-2 border-b border-slate-800" onclick="toggleMobileMenu()">FAQ</a>
+                <a href="#contact" class="hover:text-onyx-gold transition-colors py-2" onclick="toggleMobileMenu()">Contact</a>
+                <a href="#calculator" class="gold-gradient text-white font-semibold py-3 rounded text-center block mt-4" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-calculator mr-2"></i>Simuler mon Devis
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-onyx-dark text-white pt-24 pb-32 overflow-hidden">
+        <!-- Abstract Tech Background pattern -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+        <div class="absolute -right-1/4 -top-1/4 w-[600px] h-[600px] rounded-full bg-onyx-gold/10 blur-[100px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left side Pitch -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="inline-flex items-center space-x-2 bg-slate-800/80 border border-onyx-gold/30 px-3 py-1.5 rounded-full text-xs text-onyx-gold font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>L'Élite de l'Externalisation à Madagascar</span>
+                    </div>
+                    <h1 class="font-montserrat font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight">
+                        L'Excellence Opérationnelle <br class="hidden sm:inline">
+                        <span class="text-onyx-gold">au service de votre croissance.</span>
+                    </h1>
+                    <p class="text-slate-300 text-lg sm:text-xl font-light leading-relaxed max-w-2xl">
+                        Déléguez la complexité administrative, contractuelle et l'ingénierie QHSE. ONYX protège et propulse vos projets vers les standards internationaux à Madagascar et dans l'Océan Indien.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 pt-4">
+                        <a href="#calculator" class="gold-gradient text-white font-bold px-8 py-4 rounded shadow-lg shadow-onyx-gold/20 hover:shadow-onyx-gold/45 hover:scale-[1.02] active:scale-95 transition-all text-center">
+                            <i class="fa-solid fa-arrow-right mr-2"></i>Démarrez Votre Analyse
+                        </a>
+                        <a href="#services" class="bg-slate-800/80 border border-slate-700 hover:bg-slate-700/80 hover:border-slate-600 text-white font-bold px-8 py-4 rounded transition-all text-center">
+                            Nos Piliers de Service
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right side Key Visual / Interactive Stats card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="bg-gradient-to-br from-slate-900 to-onyx-dark border border-slate-800 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-onyx-gold/10 rounded-full blur-2xl"></div>
+                        <h3 class="font-montserrat font-bold text-xl mb-6 text-onyx-gold border-b border-slate-800 pb-4">
+                            <i class="fa-solid fa-chart-line mr-2"></i>Indicateurs clés - ONYX
+                        </h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                    </div>
+                                    <span class="text-slate-300 font-medium">Taux de succès Appels d'Offres</span>
+                                </div>
+                                <span class="text-2xl font-bold font-montserrat text-emerald-400">+92%</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-lg bg-onyx-gold/10 flex items-center justify-center text-onyx-gold">
+                                        <i class="fa-solid fa-shield-halved"></i>
+                                    </div>
+                                    <span class="text-slate-300 font-medium">Conformité audits nationaux</span>
+                                </div>
+                                <span class="text-2xl font-bold font-montserrat text-onyx-gold">100%</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-400">
+                                        <i class="fa-solid fa-ban"></i>
+                                    </div>
+                                    <span class="text-slate-300 font-medium">Arrêt de chantier (non-conforme)</span>
+                                </div>
+                                <span class="text-2xl font-bold font-montserrat text-rose-400">0</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Badge -->
+                        <div class="mt-8 pt-6 border-t border-slate-800 text-center">
+                            <p class="text-xs text-slate-400">
+                                <i class="fa-solid fa-lock text-onyx-gold mr-1"></i> Données certifiées par des audits indépendants.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Curve decoration divider -->
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-slate-50 [clip-path:polygon(0_100%,100%_100%,100%_0)]"></div>
+    </section>
+
+    <!-- SECTION : VISION & MISSION -->
+    <section id="about" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="text-[11px] font-bold text-onyx-gold uppercase tracking-widest"><i class="fa-solid fa-eye mr-1"></i> Stratégie & Identité</h2>
+            <p class="font-montserrat font-extrabold text-3xl sm:text-4xl text-onyx-dark leading-tight">
+                Garantir une Sécurité Opérationnelle Totale à nos Clients.
+            </p>
+            <div class="w-16 h-1 gold-gradient mx-auto my-4"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-stretch">
+            <!-- Vision Box -->
+            <div class="bg-white border border-slate-200/80 hover:border-onyx-gold/40 rounded-xl p-8 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-xl bg-onyx-gold/10 flex items-center justify-center text-onyx-gold text-2xl mb-6">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-montserrat font-bold text-2xl text-onyx-dark mb-4">Notre Vision</h3>
+                    <p class="text-slate-600 leading-relaxed font-light mb-6">
+                        Devenir le partenaire stratégique et opérationnel incontournable des industries structurantes à Madagascar d'ici 3 ans, et la référence absolue en matière d'externalisation de services corporate complexes dans l'Océan Indien à l'horizon 5 ans.
+                    </p>
+                </div>
+                <div class="text-xs font-semibold uppercase tracking-widest text-onyx-gold">
+                    <i class="fa-solid fa-location-arrow mr-1"></i> Expansion Régionale Ciblée
+                </div>
+            </div>
+
+            <!-- Mission Box -->
+            <div class="bg-white border border-slate-200/80 hover:border-onyx-dark/40 rounded-xl p-8 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-xl bg-onyx-dark/10 flex items-center justify-center text-onyx-dark text-2xl mb-6">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3 class="font-montserrat font-bold text-2xl text-onyx-dark mb-4">Notre Mission</h3>
+                    <p class="text-slate-600 leading-relaxed font-light mb-6">
+                        Sécuriser, fluidifier et optimiser la gestion administrative, contractuelle et QHSE des entreprises et organisations internationales à Madagascar, en transformant leurs contraintes réglementaires et documentaires en leviers de performance et de croissance.
+                    </p>
+                </div>
+                <div class="text-xs font-semibold uppercase tracking-widest text-onyx-dark">
+                    <i class="fa-solid fa-award mr-1"></i> Excellence Certifiée Standard ISO
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Quote block -->
+        <div class="mt-16 bg-onyx-dark text-white rounded-2xl p-8 sm:p-12 relative overflow-hidden shadow-xl border border-slate-800">
+            <div class="absolute -left-10 -bottom-10 w-44 h-44 bg-onyx-gold/5 rounded-full blur-2xl"></div>
+            <div class="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6">
+                <i class="fa-solid fa-quote-left text-5xl text-onyx-gold opacity-50"></i>
+                <div class="space-y-4 text-center md:text-left">
+                    <p class="text-xl sm:text-2xl font-light italic leading-relaxed text-slate-200">
+                        "Nous permettons aux dirigeants et directeurs de projets des secteurs critiques à Madagascar de déléguer l'intégralité de leur charge documentaire, conformité, logistique EPI et ingénierie de soumission à une équipe d'experts dédiée."
+                    </p>
+                    <div class="text-sm">
+                        <span class="block font-bold text-onyx-gold font-montserrat uppercase tracking-wider">Le Bouclier de Conformité des Multinationales</span>
+                        <span class="text-slate-400">ONYX Operational Excellence • Antananarivo, Madagascar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION : SERVICES DÉTAILLÉS (INTERACTIVE TABS) -->
+    <section id="services" class="py-24 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-[11px] font-bold text-onyx-gold uppercase tracking-widest"><i class="fa-solid fa-gears mr-1"></i> Notre Suite de Services</h2>
+                <p class="font-montserrat font-extrabold text-3xl sm:text-4xl text-onyx-dark leading-tight">
+                    Des Solutions Intégrées Sur-Mesure.
+                </p>
+                <div class="w-16 h-1 gold-gradient mx-auto my-4"></div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="switchTab('tab-admin')" id="btn-tab-admin" class="tab-btn active px-6 py-3 rounded-lg font-semibold text-sm transition-all focus:outline-none bg-onyx-dark text-white shadow-md">
+                    <i class="fa-solid fa-folder-open mr-2"></i>Admin & Finance
+                </button>
+                <button onclick="switchTab('tab-legal')" id="btn-tab-legal" class="tab-btn px-6 py-3 rounded-lg font-semibold text-sm transition-all focus:outline-none bg-white text-slate-700 hover:bg-slate-200">
+                    <i class="fa-solid fa-scale-balanced mr-2"></i>Ingénierie Juridique
+                </button>
+                <button onclick="switchTab('tab-qhse')" id="btn-tab-qhse" class="tab-btn px-6 py-3 rounded-lg font-semibold text-sm transition-all focus:outline-none bg-white text-slate-700 hover:bg-slate-200">
+                    <i class="fa-solid fa-helmet-safety mr-2"></i>QHSE & ISO
+                </button>
+                <button onclick="switchTab('tab-supply')" id="btn-tab-supply" class="tab-btn px-6 py-3 rounded-lg font-semibold text-sm transition-all focus:outline-none bg-white text-slate-700 hover:bg-slate-200">
+                    <i class="fa-solid fa-truck-ramp-box mr-2"></i>Gestion des EPI
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xl p-8 sm:p-12 relative min-h-[400px]">
+                
+                <!-- Tab 1: Admin & Finance -->
+                <div id="tab-admin" class="tab-content transition-opacity duration-300">
+                    <div class="grid lg:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-6">
+                            <h3 
